@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/validate.mjs
-      - run: node scripts/readme.mjs --check
+      - run: node scripts/build.mjs --check

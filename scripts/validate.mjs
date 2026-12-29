@@ -1,6 +1,6 @@
-// Check cities.json against cities.schema.json and the rules between entries.
-// Usage: node scripts/validate.mjs [file]
-import { readFileSync } from 'node:fs';
+// Check the files in cities/ against cities.schema.json and a few extra rules.
+// Usage: node scripts/validate.mjs
+import { readdirSync, readFileSync } from 'node:fs';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const schema = read(new URL('../cities.schema.json', import.meta.url));
@@ -42,51 +42,51 @@ function check(s, v, at, err) {
 
 const AT = /#at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?))?$/;
 
-export function validate(data) {
+export const VERSION = 1;
+
+export function validate(file, c) {
   const errors = [];
   const err = (m) => errors.push(m);
-  check(schema, data, 'root', err);
+  const at = `cities/${file}`;
+  check(schema.$defs.city, c, at, err);
   if (errors.length) return errors;
 
-  const byKey = new Map();
-  for (const c of data.cities) {
-    if (byKey.has(c.key)) err(`${c.key}: key is used more than once`);
-    byKey.set(c.key, c);
-  }
-
-  for (const c of data.cities) {
-    if (c.status === 'live' && !c.url) err(`${c.key}: a live project needs a url`);
-    if (!c.travel) continue;
-    if (c.status !== 'live') err(`${c.key}: only a live project can have travel`);
-    for (const a of c.travel.arrivals) {
-      const at = `${c.key} / ${a.name}`;
-      if (a.kind === 'station' && !a.trains) err(`${at}: a station needs trains (use [] if there are none)`);
-      if (a.kind !== 'station' && a.trains) err(`${at}: only a station can have trains`);
-      for (const to of a.trains ?? []) {
-        if (to === c.key) err(`${at}: train goes to its own project`);
-        else if (!byKey.has(to)) err(`${at}: train goes to unknown key ${to}`);
-        else if (!byKey.get(to).travel) err(`${at}: train goes to ${to}, which has not opted in to travel`);
-      }
-      if (c.travel.reads_at) {
-        const m = AT.exec(a.link);
-        if (!m) err(`${at}: link must end in #at=latitude,longitude,heading`);
-        else if (+m[1] !== a.lat || +m[2] !== a.lon || +(m[3] ?? 0) !== a.heading) err(`${at}: link does not match lat, lon and heading`);
-      }
+  if (file !== `${c.key}.json`) err(`${at}: file name must be ${c.key}.json`);
+  for (const a of c.arrivals) {
+    const spot = `${at} / ${a.name}`;
+    if (a.kind === 'station' && !a.trains) err(`${spot}: a station needs trains (use [] if there are none)`);
+    if (a.kind !== 'station' && a.trains) err(`${spot}: only a station can have trains`);
+    if (a.trains?.includes(c.key)) err(`${spot}: train goes to its own city`);
+    if (c.reads_at) {
+      const m = AT.exec(a.link);
+      if (!m) err(`${spot}: link must end in #at=latitude,longitude,heading`);
+      else if (+m[1] !== a.lat || +m[2] !== a.lon || +(m[3] ?? 0) !== a.heading) err(`${spot}: link does not match lat, lon and heading`);
     }
   }
   return errors;
 }
 
-export function load(path = new URL('../cities.json', import.meta.url)) {
-  const data = read(path);
-  const errors = validate(data);
+export function load() {
+  const dir = new URL('../cities/', import.meta.url);
+  const cities = [];
+  const errors = [];
+  for (const file of readdirSync(dir).filter((f) => !f.startsWith('.')).sort()) {
+    try {
+      const c = read(new URL(encodeURIComponent(file), dir));
+      errors.push(...validate(file, c));
+      cities.push(c);
+    } catch (e) {
+      errors.push(`cities/${file}: ${e.message}`);
+    }
+  }
+  if (!errors.length) check(schema, { version: VERSION, cities }, 'cities.json', (m) => errors.push(m));
   if (errors.length) {
     console.error(errors.join('\n'));
     process.exit(1);
   }
-  return data.cities;
+  return cities;
 }
 
 if (process.argv[1]?.endsWith('validate.mjs')) {
-  console.log(`${load(process.argv[2]).length} projects are valid.`);
+  console.log(`Valid city files: ${load().length}`);
 }

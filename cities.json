@@ -1,5 +1,5 @@
 {
-  "$schema": "./cities.schema.json",
+  "version": 1,
   "cities": [
     {
       "key": "charlottesville",
@@ -10,263 +10,24 @@
       "url": "https://opencharlottesville.org/",
       "repo": "https://github.com/qfennessy/opencharlottesville",
       "description": "A walkable 3D Charlottesville built from open data, from the Downtown Mall to the Rotunda.",
-      "status": "live",
-      "travel": {
-        "opt_in": "https://github.com/qfennessy/opencharlottesville/issues/24#issuecomment-8195758023",
-        "reads_at": true,
-        "arrivals": [
-          {
-            "name": "Amtrak station",
-            "kind": "station",
-            "lat": 38.0317,
-            "lon": -78.49173,
-            "heading": 208,
-            "link": "https://opencharlottesville.org/walk/#at=38.03170,-78.49173,208",
-            "trains": []
-          }
-        ]
-      }
-    },
-    {
-      "key": "open-dc",
-      "name": "Open DC",
-      "city": "Washington",
-      "region": "District of Columbia",
-      "country": "United States",
-      "url": "https://gregmiller00.github.io/open-dc/",
-      "repo": "https://github.com/gregmiller00/open-dc",
-      "description": "Walk, cycle, drive or ride the Metro in a 3D downtown Washington built from public data.",
-      "status": "live"
-    },
-    {
-      "key": "cambridge",
-      "name": "Open Cambridge",
-      "city": "Cambridge",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://burhanazeem.github.io/open-cambridge/",
-      "repo": "https://github.com/burhanazeem/open-cambridge",
-      "description": "A 3D map of Cambridge, past and present, built block by block from linked sources and photos.",
-      "status": "live"
-    },
-    {
-      "key": "medford",
-      "name": "OpenMedford",
-      "city": "Medford",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://openmedford.org/",
-      "repo": "https://github.com/natea/OpenMedford",
-      "description": "A 3D model of Medford from public records, with street trees and live MBTA buses and trains.",
-      "status": "live"
-    },
-    {
-      "key": "newton",
-      "name": "Open Newton",
-      "city": "Newton",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://opennewton.org/",
-      "repo": "https://github.com/herzigma/open-newton",
-      "description": "Walk any street in Newton, look up zoning, ride live MBTA transit or compare maps back to 1831.",
-      "status": "live"
-    },
-    {
-      "key": "somerville",
-      "name": "Open Somerville",
-      "city": "Somerville",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://crschmidt.github.io/open-somerville/",
-      "repo": "https://github.com/crschmidt/open-somerville",
-      "description": "A 3D map of Somerville's parcels, buildings and zoning, with a street-level walk.",
-      "status": "live"
-    },
-    {
-      "key": "brookline",
-      "name": "Open Brookline",
-      "city": "Brookline",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://citizenlee.github.io/openbrookline/",
-      "repo": "https://github.com/citizenlee/openbrookline",
-      "description": "A 3D model of Brookline where each building and tree shows the public record behind it.",
-      "status": "live"
-    },
-    {
-      "key": "jamaica-plain",
-      "name": "Open JP",
-      "city": "Boston",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://aatmaj28.github.io/open-jp/",
-      "repo": "https://github.com/aatmaj28/open-jp",
-      "description": "Jamaica Plain and Mission Hill as a 3D world made from public records and laser surveys.",
-      "status": "live"
-    },
-    {
-      "key": "arlington",
-      "name": "Open Arlington",
-      "city": "Arlington",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://vyahhi.github.io/open-arlington/",
-      "repo": "https://github.com/vyahhi/open-arlington",
-      "description": "A walkable 3D Arlington built from town and state data on the OpenMedford code.",
-      "status": "live"
-    },
-    {
-      "key": "boston-drive",
-      "name": "Boston Drive",
-      "city": "Boston",
-      "region": "Massachusetts",
-      "country": "United States",
-      "url": "https://acoh64.github.io/Boston-Drive/",
-      "repo": "https://github.com/acoh64/Boston-Drive",
-      "description": "A game about driving, riding the T and walking around Boston, Cambridge and Somerville.",
-      "status": "live"
-    },
-    {
-      "key": "london",
-      "name": "Open 3D London",
-      "city": "London",
-      "region": "England",
-      "country": "United Kingdom",
-      "url": "https://open-3d-london.maxharrison.me/",
-      "repo": "https://github.com/maxharrison/open-3d-london",
-      "description": "Walk, cycle, drive and fly around a 3D London built from open data.",
-      "status": "live"
-    },
-    {
-      "key": "seattle",
-      "name": "Open Seattle",
-      "city": "Seattle",
-      "region": "Washington",
-      "country": "United States",
-      "repo": "https://github.com/mjspeck/open-seattle",
-      "description": "A walkable 3D Seattle built from public data.",
-      "status": "coming-soon"
-    },
-    {
-      "key": "the-grounds",
-      "name": "The Grounds",
-      "city": "Charlottesville",
-      "region": "Virginia",
-      "country": "United States",
-      "url": "https://grounds.entropinia.com/",
-      "repo": "https://github.com/realAllenSong/the-grounds",
-      "description": "The University of Virginia rebuilt to scale, where you can walk the Lawn and go inside buildings.",
-      "status": "live"
-    },
-    {
-      "key": "virginia-tech",
-      "name": "Virginia Tech Virtual Campus Tour",
-      "city": "Blacksburg",
-      "region": "Virginia",
-      "country": "United States",
-      "url": "https://virginia-tech-virtual-campus-tour.vercel.app/",
-      "repo": "https://github.com/chenyuan99/virginia-tech-virtual-campus-tour",
-      "description": "An unofficial walking tour of the Virginia Tech campus, from the Drillfield to Lane Stadium.",
-      "status": "live"
-    },
-    {
-      "key": "berkeley",
-      "name": "Berkeley in miniature",
-      "city": "Berkeley",
-      "region": "California",
-      "country": "United States",
-      "url": "https://berkeley-3d.alecf.com/",
-      "repo": "https://github.com/alecf/berkeley-3d",
-      "description": "A 3D Berkeley from the Bay to the hills, built from map, lidar and aerial data.",
-      "status": "live"
-    },
-    {
-      "key": "bogota",
-      "name": "Bogotown",
-      "city": "Bogotá",
-      "region": "Bogotá D.C.",
-      "country": "Colombia",
-      "url": "https://bogo.town/",
-      "repo": "https://github.com/juliannunezbarrero/bogotown",
-      "description": "Walk, drive, ride TransMilenio or fly over Bogotá, alone or with friends.",
-      "status": "live"
-    },
-    {
-      "key": "bern",
-      "name": "Bern 3D",
-      "city": "Bern",
-      "region": "Canton of Bern",
-      "country": "Switzerland",
-      "url": "https://lorenzbischof.ch/bern-3d/",
-      "repo": "https://github.com/LorenzBischof/bern-3d",
-      "description": "A 3D Bern made from open data, with trams, buses and trains that follow the timetable.",
-      "status": "live"
-    },
-    {
-      "key": "karachi",
-      "name": "Karachi in 3D",
-      "city": "Karachi",
-      "region": "Sindh",
-      "country": "Pakistan",
-      "url": "https://meltthemanual.github.io/karachi-3d/karachi.html",
-      "repo": "https://github.com/MeltTheManual/karachi-3d",
-      "description": "The whole of Karachi in 3D, including its port, airports and landmarks.",
-      "status": "live"
-    },
-    {
-      "key": "helsinki",
-      "name": "Ratikka",
-      "city": "Helsinki",
-      "region": "Uusimaa",
-      "country": "Finland",
-      "url": "https://ratikka.emiliarepo.dev/",
-      "repo": "https://github.com/emiliarepo/ratikka",
-      "description": "Drive a Helsinki tram, ride the Metro and trains, or step off and explore on foot.",
-      "status": "live"
-    },
-    {
-      "key": "cairo",
-      "name": "Cairo, rebuilt",
-      "city": "Cairo",
-      "region": "Cairo Governorate",
-      "country": "Egypt",
-      "url": "https://cairo-rebuilt.pages.dev/",
-      "repo": "https://github.com/shoukryhamza-maker/cairo-rebuilt",
-      "description": "Ride a motorcycle or fly as a bird from Khan el-Khalili across the Nile to the pyramids.",
-      "status": "live"
-    },
-    {
-      "key": "barcelona",
-      "name": "SimBarna",
-      "city": "Barcelona",
-      "region": "Catalonia",
-      "country": "Spain",
-      "url": "https://bike-through-barcelona.algernon.workers.dev/",
-      "repo": "https://github.com/theletterf/annamo/tree/HEAD/cities/barcelona",
-      "description": "Ride an electric scooter through Barcelona, built from open data on the Annamo engine.",
-      "status": "live"
-    },
-    {
-      "key": "rome",
-      "name": "SimRoma",
-      "city": "Rome",
-      "region": "Lazio",
-      "country": "Italy",
-      "url": "https://simroma.com/",
-      "repo": "https://github.com/theletterf/annamo/tree/HEAD/cities/roma",
-      "description": "Explore central Rome on foot or by bike, scooter or car, built from open data on the Annamo engine.",
-      "status": "live"
-    },
-    {
-      "key": "subotica",
-      "name": "Subotica 3D Explorer",
-      "city": "Subotica",
-      "region": "Vojvodina",
-      "country": "Serbia",
-      "url": "https://subotica.pavliukov.com/",
-      "repo": "https://github.com/apavliukov/subotica-3d-explorer",
-      "description": "A first-person walk around Subotica's City Hall, built from map data and field photos.",
-      "status": "live"
+      "owners": [
+        "qfennessy"
+      ],
+      "opt_in": "https://github.com/qfennessy/opencharlottesville/issues/24#issuecomment-8195758023",
+      "reads_at": false,
+      "arrivals": [
+        {
+          "name": "Amtrak station",
+          "kind": "station",
+          "lat": 38.0317,
+          "lon": -78.49173,
+          "heading": 208,
+          "link": "https://opencharlottesville.org/walk/#-701.0,-1781.0,208",
+          "trains": [
+            "open-dc"
+          ]
+        }
+      ]
     }
   ]
 }

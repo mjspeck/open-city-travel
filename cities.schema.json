@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Awesome Open Cities",
-  "description": "The format of cities.json. scripts/validate.mjs also checks that keys are unique, that live projects have a url, that only live projects have travel, that only stations have trains and must have them, that trains name other projects with travel, and that links match the #at= format when reads_at is true.",
+  "title": "Awesome Open Cities travel list",
+  "description": "The format of the generated cities.json. Each file cities/<key>.json follows #/$defs/city. scripts/validate.mjs also checks that the file name matches the key, that only stations have trains and must have them, that a train does not go to its own city, and that links match the #at= format when reads_at is true.",
   "type": "object",
-  "required": ["cities"],
+  "required": ["version", "cities"],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
+    "version": { "description": "Format version. It goes up when a change could break sites that read the file.", "enum": [1] },
     "cities": { "type": "array", "items": { "$ref": "#/$defs/city" } }
   },
   "$defs": {
     "key": {
-      "description": "A short, stable id. Other cities use it in the from= part of a link.",
+      "description": "A short, stable id. Other cities use it in the from= part of a link and in trains.",
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "maxLength": 40
@@ -27,7 +27,7 @@
     },
     "city": {
       "type": "object",
-      "required": ["key", "name", "city", "region", "country", "repo", "description", "status"],
+      "required": ["key", "name", "city", "region", "country", "url", "repo", "description", "owners", "opt_in", "reads_at", "arrivals"],
       "additionalProperties": false,
       "properties": {
         "key": { "$ref": "#/$defs/key" },
@@ -35,26 +35,32 @@
         "city": { "$ref": "#/$defs/text", "description": "The city or town the place is in." },
         "region": { "$ref": "#/$defs/text", "description": "State, province or other region." },
         "country": { "$ref": "#/$defs/text" },
-        "url": { "$ref": "#/$defs/url", "description": "Where to explore it. Required when status is live." },
-        "repo": { "$ref": "#/$defs/url", "description": "The public source repository." },
+        "url": { "$ref": "#/$defs/url", "description": "Where to explore it." },
+        "repo": {
+          "description": "The project's GitHub repository.",
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+        },
         "description": {
           "description": "One plain line.",
           "type": "string",
           "pattern": "^[^\\s\\[\\]<>]([^\\r\\n\\[\\]<>]*[^\\s\\[\\]<>])?$",
           "maxLength": 140
         },
-        "status": { "enum": ["live", "coming-soon"] },
-        "travel": { "$ref": "#/$defs/travel" }
-      }
-    },
-    "travel": {
-      "description": "Present only when the project's owner has opted in to travel.",
-      "type": "object",
-      "required": ["opt_in", "reads_at", "arrivals"],
-      "additionalProperties": false,
-      "properties": {
+        "roamhere_id": {
+          "description": "Optional. The id of this place in Roam Here (https://github.com/ivo/roamhere).",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "owners": {
+          "description": "GitHub usernames of the people who may change this file.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9](?:-?[A-Za-z0-9])*$", "maxLength": 39 }
+        },
         "opt_in": { "$ref": "#/$defs/url", "description": "Link to the owner's public statement that the project joins travel." },
-        "reads_at": { "description": "Whether the site reads #at=latitude,longitude,heading&from=key.", "type": "boolean" },
+        "reads_at": { "description": "Whether the live site reads #at=latitude,longitude,heading&from=key.", "type": "boolean" },
         "arrivals": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/arrival" } }
       }
     },
@@ -68,9 +74,9 @@
         "lat": { "type": "number", "minimum": -90, "maximum": 90 },
         "lon": { "type": "number", "minimum": -180, "maximum": 180 },
         "heading": { "description": "Degrees clockwise from north.", "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
-        "link": { "$ref": "#/$defs/url", "description": "Full address of this spot, in the format the site reads today." },
+        "link": { "$ref": "#/$defs/url", "description": "Full address of this spot, in the format the live site reads today." },
         "trains": {
-          "description": "Stations only. Keys of opted-in projects that a real passenger train can reach.",
+          "description": "Stations only. Keys of cities that a real passenger train can reach. A key may name a city that has not joined yet.",
           "type": "array",
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/key" }

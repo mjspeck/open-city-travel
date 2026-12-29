@@ -18,7 +18,7 @@ https://<site address>#at=<latitude>,<longitude>,<heading>&from=<key>
 | heading | Which way the visitor faces, in degrees clockwise from north. Leave it out for north. | `208` |
 | from | Optional. The `key` of the city the visitor came from, for a way back. | `charlottesville` |
 
-Example: https://opencharlottesville.org/walk/#at=38.03170,-78.49173,208
+Example: `#at=38.03170,-78.49173,208&from=open-dc`
 
 ## What a site should do
 
@@ -29,15 +29,19 @@ Example: https://opencharlottesville.org/walk/#at=38.03170,-78.49173,208
 
 ## Rules
 
+The train and flight rules were [agreed with Open Charlottesville](https://github.com/qfennessy/opencharlottesville/issues/24#issuecomment-8196783806).
+
 - **Ask first.** No city goes on a travel board until its owner says yes. The `opt_in` field links to that yes.
 - **Trains** go only to cities that a real passenger train can reach. Changes of train count, including changes to local trains such as a subway or tram. Each station lists those cities in `trains`.
+- **Both ends must have joined.** A station may list the key of a city that has not joined yet. Show a train connection only if that key is in the list.
 - **Flights** may go to any opted-in city. They do not need a real route.
 - **No airport on the map?** A city may offer flights from a menu.
 - **Copy the list at build time.** Each site keeps its own copy of [cities.json](cities.json), so its pages load nothing from this repository or from other cities.
 
 ## Using the list
 
-- Only entries with a `travel` section belong on a travel board.
+- Every entry in `cities.json` has opted in. Each site picks which of them to show.
+- Check `version` before you use the file. It goes up when a change could break older sites. Keep your previous copy if you do not know the version.
 - Send visitors to an arrival place's `link`. It uses the format that city reads today.
 - Add `&from=<your key>` only when `reads_at` is true.
 - When a train arrives, prefer a station. When a flight arrives, prefer an airport. Otherwise use any arrival place.

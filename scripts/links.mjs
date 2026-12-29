@@ -1,10 +1,9 @@
-// Check that every link in cities.json answers.
+// Check that every link in the city files answers.
 import { load } from './validate.mjs';
 
 const links = new Map();
 for (const c of load()) {
-  const all = [c.url, c.repo, c.travel?.opt_in, ...(c.travel?.arrivals.map((a) => a.link) ?? [])];
-  for (const link of all.filter(Boolean)) {
+  for (const link of [c.url, c.repo, c.opt_in, ...c.arrivals.map((a) => a.link)]) {
     const page = link.split('#')[0];
     if (!links.has(page)) links.set(page, c.key);
   }
