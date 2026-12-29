@@ -10,7 +10,7 @@ Looking for more places to explore? [Roam Here](https://roamhere.org) ([on GitHu
 
 | Project | Place | Arrive at | Trains to | Reads `#at=` | Key |
 |---|---|---|---|---|---|
-| [Open Charlottesville](https://opencharlottesville.org/) | Charlottesville, Virginia, United States | [Amtrak station](https://opencharlottesville.org/walk/#-701.0,-1781.0,208) | None yet | Not yet | [charlottesville](cities/charlottesville.json) |
+| [Open Charlottesville](https://opencharlottesville.org/) | Charlottesville, Virginia, United States | [Amtrak station](https://opencharlottesville.org/walk/#at=38.0317,-78.49173,208) | None yet | Yes | [charlottesville](cities/charlottesville.json) |
 
 ## How it works
 
