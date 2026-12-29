@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Awesome Open Cities travel list",
+  "title": "Open City Travel travel list",
   "description": "The format of the generated cities.json. Each file cities/<key>.json follows #/$defs/city. scripts/validate.mjs also checks that the file name matches the key, that only stations have trains and must have them, that a train does not go to its own city, and that links match the #at= format when reads_at is true.",
   "type": "object",
   "required": ["version", "cities"],

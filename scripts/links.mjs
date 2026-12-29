@@ -12,7 +12,7 @@ for (const c of load()) {
 async function fetchOnce(url) {
   try {
     const res = await fetch(url, {
-      headers: { 'user-agent': 'awesome-open-cities-link-check' },
+      headers: { 'user-agent': 'open-city-travel-link-check' },
       signal: AbortSignal.timeout(20000),
     });
     await res.body?.cancel();
