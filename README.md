@@ -14,7 +14,7 @@ Looking for more places to explore? [Roam Here](https://roamhere.org) ([on GitHu
 
 ## How it works
 
-Each city has one file in [cities/](cities/). [cities.json](cities.json) combines them, and each site copies that file when it is built. [TRAVEL.md](TRAVEL.md) has the link format and the rules for trains and flights.
+Each city has one file in [cities/](cities/). [cities.json](cities.json) combines them, and each site copies that file when it is built. [TRAVEL.md](TRAVEL.md) has the link format and the rules for trains and flights. [PROCESS.md](PROCESS.md) goes through each step, for owners, maintainers and sites that use the list.
 
 ## Join
 
@@ -26,7 +26,7 @@ Owners decide what their city's file says. They can update it or delete it witho
 
 ## Who maintains this
 
-The aim is at least three maintainers from different cities, and then a move to a shared GitHub organization. Today there is one maintainer. If you build one of these projects and want to help, open an issue.
+The aim is at least three maintainers from different cities, and then a move to a shared GitHub organization. Today there are two maintainers, [mjspeck](https://github.com/mjspeck) and [qfennessy](https://github.com/qfennessy). If you build one of these projects and want to help, open an issue.
 
 ## License
 
