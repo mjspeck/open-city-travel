@@ -20,6 +20,14 @@
       "heading": 208,
       "link": "https://opencharlottesville.org/walk/#at=38.0317,-78.49173,208",
       "trains": ["open-dc"]
+    },
+    {
+      "name": "Charlottesville-Albemarle Airport",
+      "kind": "airport",
+      "lat": 38.13928,
+      "lon": -78.44852,
+      "heading": 305,
+      "link": "https://opencharlottesville.org/walk/#at=38.13928,-78.44852,305"
     }
   ]
 }
