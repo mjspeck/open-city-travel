@@ -10,6 +10,7 @@ Looking for more places to explore? [Roam Here](https://roamhere.org) ([on GitHu
 
 | Project | Place | Arrive at | Trains to | Reads `#at=` | Key |
 |---|---|---|---|---|---|
+| [Open Belmont](https://openbelmontma.org/) | Belmont, Massachusetts, United States | [Belmont station](https://openbelmontma.org/walk/#at=42.3954,-71.1763,5), [Waverley station](https://openbelmontma.org/walk/#at=42.3876,-71.19074,300) | Charlottesville | Yes | [belmont-ma](cities/belmont-ma.json) |
 | [Open Charlottesville](https://opencharlottesville.org/) | Charlottesville, Virginia, United States | [Amtrak station](https://opencharlottesville.org/walk/#at=38.0317,-78.49173,208), [Charlottesville-Albemarle Airport](https://opencharlottesville.org/walk/#at=38.13928,-78.44852,305) | None yet | Yes | [charlottesville](cities/charlottesville.json) |
 
 ## How it works
