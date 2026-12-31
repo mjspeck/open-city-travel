@@ -1,0 +1,23 @@
+{
+  "key": "open-seattle",
+  "name": "Open Seattle",
+  "city": "Seattle",
+  "region": "Washington",
+  "country": "United States",
+  "url": "https://www.mattspeck.com/open-seattle/",
+  "repo": "https://github.com/mjspeck/open-seattle",
+  "description": "A walkable 3D Pike Place Market and the downtown blocks around it, built from public data.",
+  "owners": ["mjspeck"],
+  "opt_in": "https://github.com/mjspeck/open-city-travel/issues",
+  "reads_at": true,
+  "arrivals": [
+    {
+      "name": "Pike Place Market",
+      "kind": "other",
+      "lat": 47.608719,
+      "lon": -122.340263,
+      "heading": 238,
+      "link": "https://www.mattspeck.com/open-seattle/#at=47.608719,-122.340263,238"
+    }
+  ]
+}
