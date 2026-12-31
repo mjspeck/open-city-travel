@@ -1,0 +1,33 @@
+{
+  "key": "belmont-ma",
+  "name": "Open Belmont",
+  "city": "Belmont",
+  "region": "Massachusetts",
+  "country": "United States",
+  "url": "https://openbelmontma.org/",
+  "repo": "https://github.com/qfennessy/openbelmont",
+  "description": "A walkable 3D Belmont, Massachusetts, built from open data, with every street in town.",
+  "owners": ["qfennessy"],
+  "opt_in": "https://github.com/mjspeck/open-city-travel/pull/6",
+  "reads_at": true,
+  "arrivals": [
+    {
+      "name": "Belmont station",
+      "kind": "station",
+      "lat": 42.3954,
+      "lon": -71.1763,
+      "heading": 5,
+      "link": "https://openbelmontma.org/walk/#at=42.3954,-71.1763,5",
+      "trains": ["charlottesville", "open-dc"]
+    },
+    {
+      "name": "Waverley station",
+      "kind": "station",
+      "lat": 42.3876,
+      "lon": -71.19074,
+      "heading": 300,
+      "link": "https://openbelmontma.org/walk/#at=42.3876,-71.19074,300",
+      "trains": ["charlottesville", "open-dc"]
+    }
+  ]
+}
