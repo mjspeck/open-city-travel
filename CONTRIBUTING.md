@@ -1,6 +1,6 @@
 # Contributing
 
-Each city controls its own entry. This process comes from [Open Charlottesville's proposal](https://github.com/qfennessy/opencharlottesville/issues/24#issuecomment-8196784239).
+Each city controls its own entry. This process comes from [Open Charlottesville's proposal](https://github.com/qfennessy/opencharlottesville/issues/24#issuecomment-8196784239). For a step-by-step guide, see [PROCESS.md](PROCESS.md).
 
 ## Who can join
 
@@ -23,7 +23,7 @@ A project can join when it is a free, live 3D model of a real place that people 
 
 ## While there are few maintainers
 
-Today there is one maintainer. These stand-ins apply until there are enough maintainers for the table above:
+Today there are two maintainers, [mjspeck](https://github.com/mjspeck) and [qfennessy](https://github.com/qfennessy). These stand-ins apply until there are enough maintainers for the table above:
 
 - **Joining:** the current maintainer approves. If the maintainer is joining with their own city, an owner of another listed city approves.
 - **Format and rules:** the pull request still stays open for a week. The maintainer asks the owners of listed cities for their views and merges if no owner has an open objection.
